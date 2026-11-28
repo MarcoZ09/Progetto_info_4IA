@@ -335,6 +335,6 @@ public class OthelloGame extends JFrame {
         Archivio.registra(this, nomeModalita, messaggio);
         this.messaggio.setText("Partita terminata.");
         statoLabel.setText(messaggio);
-        JOptionPane.showMessageDialog(this, messaggio, "Partita terminata", JOptionPane.INFORMATION_MESSAGE);
+        Stile.mostraEsito(this, messaggio);
     }
 }

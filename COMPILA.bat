@@ -1,7 +1,12 @@
 @echo off
 cd /d "%~dp0"
 if not exist "classi" mkdir "classi"
-javac -source 8 -target 8 -encoding UTF-8 -d "classi" *.java
+setlocal EnableDelayedExpansion
+set "SORGENTI="
+for %%F in (*.java) do (
+    if /I not "%%~nxF"=="ModalitaGioco (2).java" set "SORGENTI=!SORGENTI! "%%F""
+)
+javac -source 8 -target 8 -encoding UTF-8 -d "classi" %SORGENTI%
 if errorlevel 1 (
     echo Compilazione non riuscita. Controlla di avere il JDK installato.
     pause

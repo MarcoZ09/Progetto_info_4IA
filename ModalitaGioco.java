@@ -52,19 +52,8 @@ public class ModalitaGioco extends JFrame {
 
         // Partita contro l'IA.
         iaButton.addActionListener(e -> {
-            String[] livelli = {"Facile", "Medio", "Difficile"};
             String[] codici = {"easy", "medium", "hard"};
-
-            int scelta = JOptionPane.showOptionDialog(
-                    this,
-                    "Scegli la difficolta' dell'IA",
-                    "Difficolta'",
-                    JOptionPane.DEFAULT_OPTION,
-                    JOptionPane.QUESTION_MESSAGE,
-                    null,
-                    livelli,
-                    livelli[1]
-            );
+            int scelta = Stile.mostraSceltaDifficolta(this);
 
             // Se chiudi la scelta, rimani nel menu.
             if (scelta < 0) {
