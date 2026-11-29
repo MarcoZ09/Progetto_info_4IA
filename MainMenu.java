@@ -12,11 +12,11 @@ public class MainMenu extends JFrame {
         // prova i normali percorsi delle cartelle del progetto.
         Image immagineSfondo = caricaSfondo();
 
-        JPanel sfondoPanel = new JPanel(new GridBagLayout()) {
+        JPanel sfondoPanel = new JPanel(new GridBagLayout()){
             @Override
-            protected void paintComponent(Graphics g) {
+            protected void paintComponent(Graphics g){
                 super.paintComponent(g);
-                if (immagineSfondo != null) {
+                if(immagineSfondo != null){
                     Graphics2D g2 = (Graphics2D) g.create();
                     double scala = Math.max(
                             (double) getWidth() / immagineSfondo.getWidth(null),
@@ -48,18 +48,15 @@ public class MainMenu extends JFrame {
         titoli.add(Stile.etichetta("Due colori. Una nuova sfida.", 17, Stile.TESTO));
         panel.add(titoli, BorderLayout.NORTH);
 
-        JPanel pulsanti = new JPanel(new GridLayout(4, 1, 0, 12));
+        JPanel pulsanti = new JPanel(new GridLayout(3, 1, 0, 12));
         pulsanti.setOpaque(false);
         JButton giocaButton = new MinecraftButton("Gioca");
-        JButton impostazioniButton = new MinecraftButton("Impostazioni");
         JButton esciButton = new MinecraftButton("Esci dal gioco");
         // Azione: Gioca (apre la scelta della modalita')
         giocaButton.addActionListener(e -> {
             Stile.cambiaSchermata(this, new ModalitaGioco());
         });
 
-        Archivio.caricaImpostazioni(this);
-        impostazioniButton.addActionListener(e -> Archivio.impostazioni(this));
         JButton cronologiaButton = new MinecraftButton("Cronologia partite");
         cronologiaButton.addActionListener(e -> Archivio.cronologia(this));
 
@@ -69,7 +66,6 @@ public class MainMenu extends JFrame {
         });
 
         pulsanti.add(giocaButton);
-        pulsanti.add(impostazioniButton);
         pulsanti.add(cronologiaButton);
         pulsanti.add(esciButton);
         panel.add(pulsanti, BorderLayout.CENTER);

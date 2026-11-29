@@ -88,32 +88,42 @@ public class ModalitaGioco extends JFrame {
 
         for (int i = 0; i < 3; i++) {
             final int livello = i;
-            JPanel card = new JPanel(new BorderLayout(8, 14));
+            JPanel card = new JPanel();
+            card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
             card.setBackground(new Color(18, 65, 43));
             card.setBorder(BorderFactory.createCompoundBorder(
                     BorderFactory.createLineBorder(Stile.ORO, 2),
-                    BorderFactory.createEmptyBorder(16, 10, 16, 10)));
+                    BorderFactory.createEmptyBorder(10, 10, 10, 10)));
 
             JLabel nome = Stile.etichetta(nomi[i], 22, Stile.ORO);
-            JLabel simbolo = Stile.etichetta(simboli[i], 54, Stile.TESTO);
-            JLabel descrizione = Stile.etichetta(descrizioni[i], 14, Stile.TESTO);
+            JLabel simbolo = Stile.etichetta(simboli[i], 40, Stile.TESTO);
+            JLabel descrizione = new JLabel("<html><div style='text-align:center;'>"
+                    + descrizioni[i].replace("\n", "<br>") + "</div></html>",
+                    SwingConstants.CENTER);
+            descrizione.setFont(new Font("SansSerif", Font.PLAIN, 14));
+            descrizione.setForeground(Stile.TESTO);
             nome.setHorizontalAlignment(SwingConstants.CENTER);
             simbolo.setHorizontalAlignment(SwingConstants.CENTER);
             descrizione.setHorizontalAlignment(SwingConstants.CENTER);
-
-            JPanel parteAlta = new JPanel(new GridLayout(2, 1, 0, 10));
-            parteAlta.setOpaque(false);
-            parteAlta.add(nome);
-            parteAlta.add(simbolo);
-            card.add(parteAlta, BorderLayout.NORTH);
-            card.add(descrizione, BorderLayout.CENTER);
+            nome.setAlignmentX(Component.CENTER_ALIGNMENT);
+            descrizione.setAlignmentX(Component.CENTER_ALIGNMENT);
+            simbolo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
             JButton gioca = new MinecraftButton("GIOCA");
+            gioca.setPreferredSize(new Dimension(190, 52));
+            gioca.setAlignmentX(Component.CENTER_ALIGNMENT);
             gioca.addActionListener(ev -> {
                 scelta[0] = livello;
                 dialog.dispose();
             });
-            card.add(gioca, BorderLayout.SOUTH);
+
+            card.add(nome);
+            card.add(Box.createVerticalStrut(6));
+            card.add(descrizione);
+            card.add(Box.createVerticalStrut(8));
+            card.add(gioca);
+            card.add(Box.createVerticalStrut(2));
+            card.add(simbolo);
             cards.add(card);
         }
         sfondo.add(cards, BorderLayout.CENTER);
@@ -126,8 +136,8 @@ public class ModalitaGioco extends JFrame {
         sfondo.add(basso, BorderLayout.SOUTH);
 
         dialog.setContentPane(sfondo);
-        dialog.setSize(780, 430);
-        dialog.setMinimumSize(new Dimension(720, 400));
+        dialog.setSize(780, 480);
+        dialog.setMinimumSize(new Dimension(720, 450));
         dialog.setLocationRelativeTo(this);
         dialog.setVisible(true);
         return scelta[0];

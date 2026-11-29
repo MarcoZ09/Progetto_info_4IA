@@ -40,7 +40,7 @@ public class Allenamento extends JFrame {
     private String frase;
     private int lettereVisibili;
     private int scatto;
-    private boolean animaFumetto;
+    private boolean animaFumetto = true;
     private String ultimaMossaBot = "";
     private Timer timer;
 
@@ -55,8 +55,6 @@ public class Allenamento extends JFrame {
     private Color sfondo = new Color(19, 38, 34);
 
     public Allenamento() {
-        Archivio.caricaImpostazioni(this);
-        animaFumetto = Archivio.animaFumetto;
         setTitle("Allenamento con Othellity");
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
 
@@ -78,7 +76,7 @@ public class Allenamento extends JFrame {
         fondo.add(guida, BorderLayout.WEST);
         fondo.add(chiudi, BorderLayout.EAST);
         principale.add(fondo, BorderLayout.SOUTH);
-        add(principale);
+        setContentPane(principale);
 
         // Posizione iniziale.
         tavola[3][3] = 2;
@@ -204,14 +202,14 @@ public class Allenamento extends JFrame {
         casellaFumetto.setFont(new Font("SansSerif", Font.BOLD, 16));
         casellaFumetto.setBorder(BorderFactory.createEmptyBorder(2, 8, 2, 8));
         giudizio.add(casellaFumetto, BorderLayout.WEST);
-        titoloFumetto.setFont(new Font("SansSerif", Font.BOLD, Archivio.testoGrande ? 22 : 19));
+        titoloFumetto.setFont(new Font("SansSerif", Font.BOLD, 19));
         giudizio.add(titoloFumetto, BorderLayout.CENTER);
         testata.add(giudizio, BorderLayout.CENTER);
         nuvola.add(testata, BorderLayout.NORTH);
         fumetto.setEditable(false);
         fumetto.setLineWrap(true);
         fumetto.setWrapStyleWord(true);
-        fumetto.setFont(new Font("SansSerif", Font.PLAIN, Archivio.testoGrande ? 21 : 17));
+        fumetto.setFont(new Font("SansSerif", Font.PLAIN, 17));
         fumetto.setForeground(new Color(42, 47, 40));
         fumetto.setOpaque(false);
         JScrollPane testo = new JScrollPane(fumetto);

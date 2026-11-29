@@ -18,5 +18,18 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-echo Progetto compilato. Ora apri AVVIA.bat.
+if not exist "Coach\classi" mkdir "Coach\classi"
+javac -source 8 -target 8 -encoding UTF-8 -d "Coach\classi" Archivio.java AnimazioneMossa.java DiffAI.java MinecraftButton.java Sfondo.java Stile.java "Coach\src\Allenamento.java" "Coach\src\Casella.java" "Coach\src\FinestraOthello.java" "Coach\src\MainMenu.java" "Coach\src\ModalitaGioco.java" "Coach\src\OthelloGame.java"
+if errorlevel 1 (
+    echo Compilazione della variante Coach non riuscita.
+    pause
+    exit /b 1
+)
+jar cfe "Coach\Othello-Coach.jar" MainMenu -C "Coach\classi" . -C . Immagini -C . SfondoOthello.png
+if errorlevel 1 (
+    echo Creazione del JAR Coach non riuscita.
+    pause
+    exit /b 1
+)
+echo Progetto e variante Coach compilati. Ora apri AVVIA.bat.
 pause

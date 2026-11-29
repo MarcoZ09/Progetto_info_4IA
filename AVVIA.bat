@@ -11,6 +11,12 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
+powershell -NoProfile -Command "$jar=(Get-Item 'Coach\Othello-Coach.jar').LastWriteTimeUtc; $files=@('COMPILA.bat','Archivio.java','AnimazioneMossa.java','DiffAI.java','MinecraftButton.java','Sfondo.java','Stile.java','Coach\src\Allenamento.java','Coach\src\Casella.java','Coach\src\FinestraOthello.java','Coach\src\MainMenu.java','Coach\src\ModalitaGioco.java','Coach\src\OthelloGame.java'); foreach($file in $files){if((Get-Item $file).LastWriteTimeUtc -gt $jar){exit 1}}"
+if errorlevel 1 (
+    echo I sorgenti sono piu' recenti del JAR. Ricompilo il progetto...
+    call COMPILA.bat
+    if errorlevel 1 exit /b 1
+)
 java -jar "Coach\Othello-Coach.jar"
 if errorlevel 1 (
     echo.

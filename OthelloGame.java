@@ -7,8 +7,8 @@ public class OthelloGame extends JFrame {
 
     private static final int DIMENSIONE = 8;
     private static final int VUOTO = 0;
-    private static final int NERO = 1;   // il giocatore umano
-    private static final int BIANCO = 2; // l'IA
+    private static final int NERO = 1;
+    private static final int BIANCO = 2;
 
     // Direzioni delle 8 caselle vicine (per cercare pezzi da catturare)
     private static final int[] DX = {-1, -1, -1, 0, 0, 1, 1, 1};
@@ -19,6 +19,8 @@ public class OthelloGame extends JFrame {
     private final AnimazioneMossa animazione = new AnimazioneMossa(celle);
     private Timer pausaIA;
     private int turno = NERO; // il nero inizia sempre, come nelle regole ufficiali
+    private final int coloreGiocatore;
+    private final int coloreAvversario;
     private JLabel statoLabel;
     private boolean controIA; // true = contro IA, false = due giocatori
 
@@ -33,6 +35,8 @@ public class OthelloGame extends JFrame {
 
     public OthelloGame(boolean controIA, String difficolta) {
         this.controIA = controIA;
+        coloreGiocatore = NERO;
+        coloreAvversario = BIANCO;
         this.ia = new DiffAI(difficolta);
         nomeModalita = "Multigiocatore";
         if (controIA) {
@@ -112,8 +116,8 @@ public class OthelloGame extends JFrame {
         fondo.add(sud, BorderLayout.SOUTH);
         principale.add(fondo, BorderLayout.SOUTH);
 
-        add(principale);
-        aggiornaSchermo();
+        setContentPane(principale);
+        procediTurno();
     }
 
     // Posiziona i 4 pezzi iniziali al centro, come nelle regole ufficiali
@@ -132,7 +136,7 @@ public class OthelloGame extends JFrame {
     // Chiamato quando il giocatore umano clicca su una cella
     private void gestisciMossaUmano(int riga, int colonna) {
         if (finita || animazione.inCorso()) return;
-        if (controIA && turno != NERO) return; // contro IA: il giocatore e' solo il Nero
+        if (controIA && turno != coloreGiocatore) return;
         if (!mossaValida(riga, colonna, turno)) {
             messaggio.setText("Scegli una casella vuota che chiuda almeno una pedina avversaria.");
             return;
@@ -166,7 +170,7 @@ public class OthelloGame extends JFrame {
 
         aggiornaSchermo();
 
-        if (controIA && turno == BIANCO) {
+        if (controIA && turno == coloreAvversario) {
             // piccola pausa per dare l'impressione che l'IA stia "pensando"
             pausaIA = new Timer(500, e -> mossaIA());
             pausaIA.setRepeats(false);
@@ -176,11 +180,11 @@ public class OthelloGame extends JFrame {
 
     // L'IA sceglie la mossa usando la classe DiffAI (in base alla difficolta')
     private void mossaIA() {
-        // Elenco delle mosse legali del Bianco
+        // Elenco delle mosse legali dell'avversario.
         List<Move> mosseValide = new ArrayList<>();
         for (int r = 0; r < DIMENSIONE; r++) {
             for (int c = 0; c < DIMENSIONE; c++) {
-                if (mossaValida(r, c, BIANCO)) {
+                if (mossaValida(r, c, coloreAvversario)) {
                     mosseValide.add(new Move(r, c));
                 }
             }
@@ -190,11 +194,12 @@ public class OthelloGame extends JFrame {
         GameLogic logica = (board, riga, colonna, colore) ->
                 pezziDaGirare(riga, colonna, colore == 'O' ? BIANCO : NERO);
 
-        Move mossa = ia.getBestMove(tavolaComeChar(), 'O', mosseValide, logica);
+        char simboloIA = coloreAvversario == NERO ? 'X' : 'O';
+        Move mossa = ia.getBestMove(tavolaComeChar(), simboloIA, mosseValide, logica);
         if (mossa != null) {
             giocaMossa(mossa.getRow(), mossa.getCol());
         } else {
-            turno = NERO;
+            turno = coloreGiocatore;
             procediTurno();
         }
     }
@@ -311,10 +316,14 @@ public class OthelloGame extends JFrame {
         int pezziNeri = contaPezzi(NERO);
         int pezziBianchi = contaPezzi(BIANCO);
         String turnoTesto;
+        String coloreTurno = turno == NERO ? "Nero" : "Bianco";
         if (controIA) {
-            turnoTesto = (turno == NERO) ? "Il tuo turno (Nero)" : "Turno dell'IA (Bianco)";
+            turnoTesto = turno == coloreGiocatore
+                    ? "Il tuo turno (" + coloreTurno + ")"
+                    : "Turno dell'IA (" + coloreTurno + ")";
         } else {
-            turnoTesto = (turno == NERO) ? "Turno del Nero" : "Turno del Bianco";
+            String giocatore = turno == coloreGiocatore ? "Giocatore 1" : "Giocatore 2";
+            turnoTesto = giocatore + " (" + coloreTurno + ")";
         }
         statoLabel.setText(turnoTesto + "   |   Nero: " + pezziNeri + "   Bianco: " + pezziBianchi);
     }
@@ -331,7 +340,8 @@ public class OthelloGame extends JFrame {
 
     private void mostraRisultato() {
         finita = true;
-        String messaggio = Archivio.risultato(contaPezzi(NERO), contaPezzi(BIANCO), controIA);
+        String messaggio = Archivio.risultato(
+                contaPezzi(NERO), contaPezzi(BIANCO), controIA);
         Archivio.registra(this, nomeModalita, messaggio);
         this.messaggio.setText("Partita terminata.");
         statoLabel.setText(messaggio);
