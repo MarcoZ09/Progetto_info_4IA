@@ -30,7 +30,7 @@ class PannelloAllenamento extends JPanel {
     private JLabel titoloFumetto = new JLabel();
     private JLabel casellaFumetto = new JLabel("", SwingConstants.CENTER);
     private JButton leggiSubito = new JButton("Leggi subito");
-    private final JButton pulsanteAiuto = new JButton("Help");
+    private final JButton pulsanteAiuto = creaPulsanteFondo("Help");
     private final JLabel messaggioTurno = new JLabel();
     private static final Color VERDE = new Color(44, 100, 65);
     private static final Color AMBRA = new Color(134, 75, 19);
@@ -84,9 +84,9 @@ class PannelloAllenamento extends JPanel {
         principale.add(fascia, BorderLayout.NORTH);
         principale.add(pannelloTavola(), BorderLayout.CENTER);
 
-        JButton chiudi = new JButton("Chiudi allenamento");
+        JButton chiudi = creaPulsanteFondo("Chiudi allenamento");
         chiudi.addActionListener(e -> chiudiLezione.run());
-        JPanel fondo = new JPanel(new BorderLayout());
+        JPanel fondo = new JPanel(new BorderLayout(10, 0));
         fondo.setOpaque(false);
         pulsanteAiuto.addActionListener(e -> mostraSuggerimento());
         fondo.add(pulsanteAiuto, BorderLayout.WEST);
@@ -110,6 +110,16 @@ class PannelloAllenamento extends JPanel {
                 "Cominci tu con il Nero. I puntini mostrano dove puoi giocare. Vuoi un indizio? Premi Help.");
         aggiorna();
 
+    }
+
+    // Usa i pulsanti del menu in formato compatto per lasciare spazio al messaggio del turno.
+    private static JButton creaPulsanteFondo(String testo) {
+        JButton pulsante = new MinecraftButton(testo);
+        pulsante.setFont(pulsante.getFont().deriveFont(15f));
+        pulsante.setMargin(new Insets(4, 12, 4, 12));
+        int larghezzaTesto = pulsante.getFontMetrics(pulsante.getFont()).stringWidth(testo);
+        pulsante.setPreferredSize(new Dimension(Math.max(76, larghezzaTesto + 36), 38));
+        return pulsante;
     }
 
     // Mostra il turno e il numero di pedine dei due colori.
