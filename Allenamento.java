@@ -25,7 +25,6 @@ public class Allenamento extends JFrame {
     private ImageIcon felice = caricaGif("Happy");
     private ImageIcon arrabbiata = caricaGif("Angry");
     private ImageIcon neutra = caricaGif("Neutral");
-    private ImageIcon occhiali = caricaGif("Occhiali "); // Il file ha uno spazio prima di .gif
     private ImageIcon triste = caricaGif("Sad");
     private JLabel mascotte = new JLabel(neutra, SwingConstants.CENTER);
     private boolean consiglioSeguito = false;
@@ -499,7 +498,7 @@ public class Allenamento extends JFrame {
             titolo = "Consiglio seguito";
             colore = VERDE;
         } else if (pedinePrese > pedineConsigliate) {
-            mascotte.setIcon(occhiali);
+            mascotte.setIcon(neutra);
             titolo = "Più catture";
         } else {
             mascotte.setIcon(neutra);
