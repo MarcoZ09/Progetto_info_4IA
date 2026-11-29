@@ -1,7 +1,7 @@
 @echo off
 cd /d "%~dp0"
-if not exist "Othello.jar" (
-    echo Othello.jar non trovato. Estrai tutto lo ZIP e riapri AVVIA.bat.
+if not exist "Coach\Othello-Coach.jar" (
+    echo Coach\Othello-Coach.jar non trovato. Estrai tutto lo ZIP e riapri AVVIA.bat.
     pause
     exit /b 1
 )
@@ -11,11 +11,11 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-java -jar "Othello.jar"
+java -jar "Coach\Othello-Coach.jar"
 if errorlevel 1 (
     echo.
     echo Avvio non riuscito. Controlla il messaggio di errore qui sopra.
-    echo Verifica che Othello.jar non sia danneggiato e che Java sia aggiornato.
+    echo Verifica che Coach\Othello-Coach.jar non sia danneggiato e che Java sia aggiornato.
     pause
     exit /b 1
 )
